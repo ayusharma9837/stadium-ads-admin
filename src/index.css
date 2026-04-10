@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --actua-green: #1dad1d;
+  --actua-green-bright: #3ce03c;
+  --actua-green-dark: #0b6e0b;
+  --actua-green-deepest: #052e05;
+  --actua-yellow: #ffe014;
+  --actua-yellow-dim: #c5a800;
+  --actua-red: #e02020;
+  --actua-red-dim: #8b1a1a;
+  --actua-bg: #071207;
+  --actua-surface: #0c1a0c;
+  --actua-surface-hover: #112211;
+  --actua-border: rgba(29, 173, 29, 0.15);
+  --actua-border-strong: rgba(29, 173, 29, 0.3);
+  --actua-text: #d4f5d4;
+  --actua-text-dim: #5a8a5a;
+  --actua-text-muted: #2d5a2d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background: var(--actua-bg);
+  color: var(--actua-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--actua-bg); }
+::-webkit-scrollbar-thumb { background: var(--actua-green-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--actua-green); }
+
+.drop-active {
+  border-color: var(--actua-yellow) !important;
+  background: rgba(255, 224, 20, 0.04) !important;
+}
+
+.btn-actua {
+  background: linear-gradient(135deg, var(--actua-green) 0%, var(--actua-green-dark) 100%);
+  box-shadow: 0 0 20px rgba(29, 173, 29, 0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.2s;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-actua:hover {
+  box-shadow: 0 0 30px rgba(29, 173, 29, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  transform: translateY(-1px);
+}
+.btn-actua:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.card-actua {
+  background: var(--actua-surface);
+  border: 1px solid var(--actua-border);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.card-actua:hover {
+  border-color: var(--actua-border-strong);
+}
+
+.input-actua {
+  width: 100%;
+  background: var(--actua-bg);
+  border: 1px solid var(--actua-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--actua-text);
+  font-family: 'Outfit', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-actua::placeholder { color: var(--actua-text-muted); }
+.input-actua:focus {
+  outline: none;
+  border-color: var(--actua-green);
+  box-shadow: 0 0 0 3px rgba(29, 173, 29, 0.12);
+}
+
+.heading-actua {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Scanline overlay for retro sport feel */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
